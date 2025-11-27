@@ -1,0 +1,13 @@
+# Ігнорування скомпільованих Java файлів
+*.class
+
+# Ігнорування каталогу bin
+bin/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
