@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+
+actor "Користувач" as User
+actor "Модератор" as Moderator
+actor "Батьківський контроль" as ParentControl
+
+rectangle "Соцмережа" {
+    usecase "Налаштовує приватність" as UC_Privacy
+    usecase "Входить через єдиний акаунт" as UC_LoginSSO
+    usecase "Оскаржує видалення допису" as UC_AppealDeletion
+    usecase "Переглядає матеріал" as UC_ReviewContent
+    usecase "Надає пояснення" as UC_ProvideExplanation
+    usecase "Обмежує перегляд за віком і часом" as UC_RestrictViewing
+}
+
+User --> UC_Privacy
+User --> UC_LoginSSO
+User --> UC_AppealDeletion
+
+Moderator --> UC_ReviewContent
+Moderator --> UC_ProvideExplanation
+
+ParentControl --> UC_RestrictViewing
+
+@enduml

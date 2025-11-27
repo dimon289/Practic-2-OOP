@@ -1,0 +1,30 @@
+@startuml
+autonumber
+
+actor "Користувач" as User
+actor "Модератор" as Moderator
+actor "Батьківський контроль" as ParentControl
+participant "Система Соцмережі" as System
+participant "Публікація" as Post
+participant "Служба Рекомендацій" as RecServ
+
+== Вхід користувача ==
+
+User -> System: Увійти через єдиний акаунт
+System --> User: Підтвердження входу
+User -> System: Налаштувати приватність
+
+== Оскарження видалення ==
+
+User -> System: Оскаржити видалення(публікаціяId)
+System -> Moderator: Запит перегляду
+Moderator -> System: Переглянути матеріал
+Moderator --> User: Надати пояснення
+
+== Обмеження перегляду ==
+
+User -> ParentControl: Запит перегляду публікації
+ParentControl -> ParentControl: Перевірка віку і часу
+ParentControl --> User: Дозвіл / Відмова
+
+@enduml

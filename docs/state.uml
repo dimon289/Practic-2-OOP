@@ -1,0 +1,19 @@
+@startuml
+[*] --> Created : Створення допису
+
+Created --> Deleted : Видалення модерацією/алгоритмом
+
+Deleted --> Appealed : Користувач оскаржує
+Deleted --> Restricted : Батьківський контроль обмежує
+Deleted --> PrivacyCheck : Перевірка приватності акаунта
+
+Appealed --> Review : Модератор переглядає
+Review --> Explained : Надає пояснення
+
+Explained --> Restored : Відновлення допису
+Explained --> ConfirmedDeletion : Підтвердження видалення
+
+Restricted --> [*]
+PrivacyCheck --> [*]
+
+@enduml
