@@ -1,8 +1,13 @@
 # Ігнорування скомпільованих Java файлів
 *.class
 
-# Ігнорування каталогу bin
+# Ігнорування каталогу bin (Java)
 bin/
+
+# Ігнорування Node/TypeScript артефактів
+node_modules/
+dist/
+*.tsbuildinfo
 
 # IDE
 .vscode/

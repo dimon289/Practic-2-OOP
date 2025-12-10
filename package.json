@@ -1,0 +1,19 @@
+{
+  "name": "practic-2-oop",
+  "version": "1.0.0",
+  "description": "Імітаційний прототип об'єктно-орієнтованого проєкту соціальної мережі на TypeScript.",
+  "main": "dist/main.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
