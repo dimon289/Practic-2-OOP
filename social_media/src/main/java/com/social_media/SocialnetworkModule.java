@@ -8,7 +8,6 @@ import com.google.inject.name.Names;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.SQLException;
 import java.sql.Statement;
 
 public class SocialnetworkModule extends AbstractModule {
@@ -25,26 +24,25 @@ public class SocialnetworkModule extends AbstractModule {
     Connection provideConnection(@Named("JDBC_URL") String url) {
         try {
             Connection connection = DriverManager.getConnection(url);
-            createCommentsTable(connection);
+            createTable(connection);
             return connection;
-        } catch (SQLException e) {
-            throw new RuntimeException("DB connection failed", e);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 
-    private void createCommentsTable(Connection connection) {
-    String sql =
-            "CREATE TABLE IF NOT EXISTS comments (" +
-            "id INTEGER, " +
-            "author TEXT, " +
-            "text TEXT" +
-            ")";
+    private void createTable(Connection connection) {
+String sql =
+                "CREATE TABLE IF NOT EXISTS comments (" +
+                "id INTEGER, " +
+                "author TEXT, " +
+                "text TEXT" +
+                ")";
 
-
-        try (Statement st = connection.createStatement()) {
-            st.execute(sql);
-        } catch (SQLException e) {
-            throw new RuntimeException("Table creation failed", e);
+        try (Statement stmt = connection.createStatement()) {
+            stmt.execute(sql);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 }

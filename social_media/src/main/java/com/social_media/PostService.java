@@ -5,9 +5,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
+// Сервіс для збереження коментарів у БД
 public class PostService {
 
-    private final Connection connection;
+    private Connection connection;
 
     @Inject
     public PostService(Connection connection) {
@@ -17,13 +18,13 @@ public class PostService {
     public void saveComment(Comment comment) {
         String sql = "INSERT INTO comments (id, author, text) VALUES (?, ?, ?)";
 
-        try (PreparedStatement ps = connection.prepareStatement(sql)) {
-            ps.setInt(1, comment.getId());
-            ps.setString(2, comment.getAuthor());
-            ps.setString(3, comment.getText());
-            ps.executeUpdate();
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setInt(1, comment.getId());
+            stmt.setString(2, comment.getAuthor());
+            stmt.setString(3, comment.getText());
+            stmt.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Failed to save comment", e);
+            throw new RuntimeException("Помилка збереження коментаря", e);
         }
     }
 }

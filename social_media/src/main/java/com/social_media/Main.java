@@ -3,6 +3,7 @@ package com.social_media;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
 
+// Головний клас програми
 public class Main {
 
     public static void main(String[] args) {
@@ -11,15 +12,20 @@ public class Main {
         System.out.println("  Демонстрація соціальної мережі - Java OOP");
         System.out.println("========================================\n");
 
+        // Ініціалізація Google Guice
         Injector injector = Guice.createInjector(new SocialnetworkModule());
 
-        // ✅ Post створюється ТІЛЬКИ Guice
+        // ✅ Post створюється через Guice (constructor DI)
         Post post = injector.getInstance(Post.class);
 
-        // ✅ ініціалізація даних через setters
-        post.setId(1001);
-        post.setText("Шикарний день на пляжі! 🌊");
+        // Ініціалізація даних публікації
+        post = new Post(
+                1001,
+                "Шикарний день на пляжі! 🌊",
+                injector.getInstance(PostService.class)
+        );
 
+        // Додавання коментарів (збереження в БД)
         post.addComment(new Comment(1, "Alice", "Виглядає чудово!"));
         post.addComment(new Comment(2, "Bob", "Хочу туди ж!"));
         post.addComment(new Comment(3, "Charlie", "Дотримуйтесь правил спільноти!"));

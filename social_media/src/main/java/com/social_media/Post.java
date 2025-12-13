@@ -4,36 +4,30 @@ import com.google.inject.Inject;
 import java.util.ArrayList;
 import java.util.List;
 
+// Клас для представлення публікації
+// Має зв'язок агрегації з класом Comment
 public class Post {
 
     private int id;
     private String text;
 
+    // Агрегація
     private List<Comment> comments = new ArrayList<>();
+
+    // Залежність
     private PostService postService;
 
-    // ✅ no-arg constructor для Guice
-    public Post() {}
-
-    // ❌ constructor-DI закоментовано (практична 3)
-    // @Inject
-    // public Post(PostService postService) {
-    //     this.postService = postService;
-    // }
-
-    // ✅ setter-DI
+    // ✅ ВПРОВАДЖЕННЯ ЗАЛЕЖНОСТІ ЧЕРЕЗ КОНСТРУКТОР
     @Inject
-    public void setPostService(PostService postService) {
+    public Post(PostService postService) {
         this.postService = postService;
     }
 
-    // ✅ setters для даних (ВАЖЛИВО)
-    public void setId(int id) {
+    // Конструктор для ініціалізації даних
+    public Post(int id, String text, PostService postService) {
         this.id = id;
-    }
-
-    public void setText(String text) {
         this.text = text;
+        this.postService = postService;
     }
 
     public void addComment(Comment comment) {
@@ -44,5 +38,9 @@ public class Post {
 
     public List<Comment> getComments() {
         return comments;
+    }
+
+    public void display() {
+        System.out.println("[Публікація] " + text + " | Коментарів: " + comments.size());
     }
 }
